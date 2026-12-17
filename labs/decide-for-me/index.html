@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decide For Me codelab</title>
+<meta name="claude:search" content="A step-by-step codelab-style guide for building the Decide For Me iPhone app with Stitch, Xcode, Antigravity and Firebase. A left sidebar lists numbered steps; each step shows instructions, notes and copyable prompts and code. Similar to a tutorial or workshop handout.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f3f4,#0f141b);--card:light-dark(#fff,#18202b);--ink:light-dark(#1e293b,#e6eaf0);--mute:light-dark(#5f6b7a,#9aa6b4);--line:light-dark(#dde1e6,#2a3442);--acc:light-dark(#4f46e5,#9b95ff);--accbg:light-dark(#eef2ff,#232a4a);--code:#1e293b;--note:light-dark(#e6f4ea,#173226);--noteb:light-dark(#1e8e3e,#5bd08a);--warn:light-dark(#fef7e0,#3a3016);--warnb:light-dark(#e37400,#f3b54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}code{font:14px "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px max(16px,3vw);background:var(--code);color:#fff}
+header h1{margin:0;font-size:clamp(17px,2.2vw,22px);font-weight:600;line-height:1.2;flex:1}
+header small{display:block;color:#aab4ff;font-size:13px;font-weight:400}
+#menu{display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;height:44px;padding:0 14px;font:inherit}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1240px;margin:0 auto;gap:24px;padding:24px max(16px,3vw) 40px}
+nav ol{list-style:none;margin:0;padding:0;position:sticky;top:88px}
+nav a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+nav a:hover{background:var(--accbg)}
+nav .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:13px;font-weight:600}
+nav a.on{background:var(--accbg);font-weight:600}nav a.on .n,nav a.done .n{background:var(--acc);color:#fff}
+main{background:var(--card);border-radius:16px;padding:clamp(20px,4vw,44px);box-shadow:0 1px 3px #0002}
+section{display:none}section.on{display:block}
+h2{margin:0 0 18px;font-size:clamp(26px,3.4vw,36px);line-height:1.1}
+h3{margin:26px 0 8px;font-size:19px}
+.lead{font-size:19px}
+ol li,ul li{margin:6px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:28px;align-items:start}
+.phone img{width:100%;border-radius:26px;border:6px solid var(--code)}
+figure{margin:16px 0}figcaption{color:var(--mute);font-size:14px;text-align:center;margin-top:6px}
+.sketch img{max-width:520px;width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+.code{margin:14px 0 18px;border-radius:12px;overflow:hidden;background:var(--code)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 16px;background:#0f172a;color:#c7cdf9;font-size:13px}
+.cp{background:#ffffff18;color:#fff;border:0;border-radius:8px;min-height:36px;padding:0 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.cp:focus-visible,nav a:focus-visible,.navb button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre{margin:0;padding:16px;overflow-x:auto;max-height:460px;color:#e2e8f0}pre code{font-size:13.5px;line-height:1.55;overflow-wrap:normal;white-space:pre}
+aside{border-left:4px solid;border-radius:8px;padding:12px 16px;margin:16px 0}aside>b:first-child{margin-right:6px}
+.note{background:var(--note);border-color:var(--noteb)}.warn{background:var(--warn);border-color:var(--warnb)}
+p code,li code,aside code{background:var(--accbg);padding:1px 6px;border-radius:5px}
+.navb{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.navb button{min-height:44px;padding:0 22px;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.navb #next{background:var(--acc);border-color:var(--acc);color:#fff}.navb button:disabled{visibility:hidden}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}#menu{display:block}nav{display:none}nav.open{display:block}nav ol{position:static}.hero{grid-template-columns:minmax(0,1fr)}.phone{max-width:220px}}
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}.eq span{background:var(--accbg);border-radius:10px;padding:8px 14px;font-weight:600}.eq .out{background:var(--acc);color:#fff}.eq b{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}th{background:var(--acc);color:#fff;text-align:start;padding:10px 12px}td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+.why{background:light-dark(#f1f3f5,#1f2630);border-left:4px solid light-dark(#9aa3ae,#6b7684);border-radius:8px;margin:16px 0}
+.why summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;font-weight:600;font-size:17px}
+.why summary::-webkit-details-marker{display:none}
+.why .more{flex:none;font-size:14px;font-weight:600;color:var(--acc);display:flex;align-items:center;gap:6px}
+.why .more::before{content:"Show details"}.why[open] .more::before{content:"Hide details"}
+.why .more::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.why[open] .more::after{transform:rotate(-135deg) translateY(-2px)}
+.why summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.why .body{padding:0 16px 12px}.why p{margin:6px 0}.why ul{margin:6px 0;padding-inline-start:22px}.why li{margin:4px 0}
+.why p code,.why li code{background:var(--accbg);padding:1px 6px;border-radius:5px}
+#theme{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+#theme:hover{background:#ffffff26}#theme:focus-visible,#menu:focus-visible{outline:3px solid #aab4ff;outline-offset:2px}
+#theme .moon{display:none}#theme.dark .sun{display:none}#theme.dark .moon{display:block}
+#back{display:flex;align-items:center;gap:6px;flex:none;height:44px;padding:0 14px 0 10px;border-radius:22px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font:600 14px Inter,sans-serif;text-decoration:none}
+#back:hover{background:#ffffff26}#back:focus-visible{outline:3px solid #aab4ff;outline-offset:2px}
+@media(max-width:600px){#back{width:44px;padding:0;justify-content:center}#back span{display:none}}
+</style>
+<header><a id="back" href="../index.html" aria-label="Back to all labs"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Labs</span></a><h1>Decide For Me: from a sketch to an AI iPhone app<small>Stitch · Xcode · Antigravity · Firebase · Gemini</small></h1><button id="theme" type="button" aria-label="Switch light or dark mode"><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span></span></button><button id="menu" type="button" aria-expanded="false">Steps</button></header>
+<div class="wrap"><nav id="nav" aria-label="Steps"><ol><li><a href="#step-1" data-i="0"><span class="n">1</span><span>Overview</span></a></li><li><a href="#step-2" data-i="1"><span class="n">2</span><span>Design the UI with Stitch</span></a></li><li><a href="#step-3" data-i="2"><span class="n">3</span><span>Create the Xcode project</span></a></li><li><a href="#step-4" data-i="3"><span class="n">4</span><span>Create the Firebase project</span></a></li><li><a href="#step-5" data-i="4"><span class="n">5</span><span>Enable Anonymous Authentication</span></a></li><li><a href="#step-6" data-i="5"><span class="n">6</span><span>Create Firestore and its rules</span></a></li><li><a href="#step-7" data-i="6"><span class="n">7</span><span>Enable Firebase AI Logic</span></a></li><li><a href="#step-8" data-i="7"><span class="n">8</span><span>Connect Stitch to Antigravity</span></a></li><li><a href="#step-9" data-i="8"><span class="n">9</span><span>Build the app with Antigravity</span></a></li><li><a href="#step-10" data-i="9"><span class="n">10</span><span>Register the App Check debug token</span></a></li><li><a href="#step-11" data-i="10"><span class="n">11</span><span>Create the prompt template</span></a></li><li><a href="#step-12" data-i="11"><span class="n">12</span><span>Connect the Go button</span></a></li><li><a href="#step-13" data-i="12"><span class="n">13</span><span>Optional: Arabic and RTL</span></a></li><li><a href="#step-14" data-i="13"><span class="n">14</span><span>Optional: Publish to GitHub</span></a></li><li><a href="#step-15" data-i="14"><span class="n">15</span><span>Use this pattern in your app</span></a></li><li><a href="#step-16" data-i="15"><span class="n">16</span><span>Conclusion</span></a></li></ol></nav>
+<main><section id="step-1" data-i="0"><h2>1. Overview</h2>
+<div class="hero"><div><p class="lead">You will look at a finished iPhone app, <b>Decide For Me</b>, and the exact steps that built it with Google tools.</p>
+<p>Save your priorities once. Type two options you can't choose between. Tap <b>Go</b>, and the app answers with a <b>verdict</b>, a <b>reason</b>, and a <b>first step</b> you can take in 15 minutes.</p>
+<h3>What you'll use</h3>
+<ul class="tools"><li><b>Google Stitch</b> designs the screens from a hand-drawn sketch</li><li><b>Xcode</b> creates and runs the iOS project</li><li><b>Google Antigravity</b> writes the SwiftUI code from prompts</li><li><b>MCP</b> lets Antigravity read the Stitch design</li><li><b>Firebase Authentication</b> gives every user an anonymous ID</li><li><b>Cloud Firestore</b> stores each user's priorities</li><li><b>Firebase App Check</b> lets only your real app in</li><li><b>Firebase AI Logic</b> calls Gemini through a server prompt template</li></ul>
+<h3>What you need</h3><ul><li>A Mac with Xcode</li><li>A Google account</li><li>Google Antigravity installed</li></ul></div>
+<figure class="phone"><img src="app-home.png" alt="Decide For Me home screen on iPhone"><figcaption>The finished app</figcaption></figure></div>
+<aside class="note"><b>Note</b> Based on the Google codelab <a href='https://codelabs.developers.google.com/building-ai-apps-google-ecosystem'>Build AI apps with the Google ecosystem</a>, rebuilt here as a native iOS app.</aside></section><section id="step-2" data-i="1"><h2>2. Design the UI with Stitch</h2>
+<p>Start from a hand-drawn sketch. Stitch turns it into a full design: screens, colors and fonts.</p>
+<figure class="sketch"><img src="sketch.png" alt="Hand-drawn sketch: main chat screen and My Priorities screen"><figcaption>The starting point: a hand-drawn sketch</figcaption></figure>
+<ol><li>Go to <a href='https://stitch.withgoogle.com'>stitch.withgoogle.com</a> and sign in.</li><li>Choose <b>Mobile</b>.</li><li>Upload the sketch image (<code>DecideForMeScreen.jpeg</code>).</li><li>Paste the prompt below and send it.</li></ol>
+<div class="code"><div class="bar"><span>Stitch prompt</span><button class="cp" type="button">Copy</button></div><pre><code># General Guidance
+Create a modern, clean, and highly polished UI for a native iPhone app called
+&quot;Decide For Me&quot; - a hyper-rational decision assistant. The app will be built
+with SwiftUI, so design it following iOS conventions: respect the safe areas,
+use native-feeling components (sheets, text fields, buttons), and keep tap
+targets at least 44pt.
+
+Use the hand-drawn mockup file DecideForMeScreen.jpeg as a reference for the
+elements and their order. Because the mockup was drawn for a wide screen,
+adapt its two-column layout into a single-column iPhone layout as described
+below. Do not add any extra tabs, tab bars, side menus, or buttons that are
+not described here. Stick strictly to the skeleton below.
+
+# Layout &amp; Structure
+- Single-Column Phone Screen (portrait):
+  - Main Screen (Chat &amp; Dilemma): Takes the full screen. It should feel like
+    a premium, focused workspace.
+  - Priorities Screen: Opens as a bottom sheet over the main screen, with a
+    distinct, subtle background color to separate it from the chat.
+  - Access to the sheet: One small &quot;My Priorities&quot; button in the top bar of
+    the main screen. This is the only extra control.
+
+# Priorities Sheet: Configuration Screen
+- Header: Title it &quot;My Priorities&quot; with a clean, minimalist typography.
+- Content Card: A styled card containing a text box or paragraph area
+  showcasing the user&#x27;s priorities.
+- Interactions: Include a clear &quot;Edit Priorities&quot; button. When tapped, this
+  area should visually toggle into an editable text area, with a &quot;Save&quot;
+  button.
+
+# Main Screen: Chat &amp; Dilemma Decision Screen
+- Chat History: A clean vertical flow of message bubbles.
+  - The first message bubble must be aligned to the left (system message) and
+    say: &quot;Tell me your dilemma&quot;. Use a friendly, neutral background color for
+    this bubble.
+- Bottom Input Area: Instead of a traditional single-line chat bar, create a
+  unified, beautiful &quot;Decision Submission&quot; layout positioned at the bottom,
+  above the keyboard area:
+  - Dual Input Fields: Place two cleanly stacked input fields.
+    - Input 1 label: &quot;Option A&quot;
+    - Input 2 label: &quot;Option B&quot;
+  - Action Button: A prominent, full-width, styled &quot;Go&quot; action button to
+    trigger the reasoning loop.
+
+# Theme &amp; Aesthetic
+- Vibe: Hyper-rational, clean, trustworthy, and modern. Use a sophisticated
+  color palette (e.g., deep slates, clean whites/grays, and a sharp accent
+  color like a subtle indigo or teal for active states and buttons).
+- Spacing &amp; Typography: Use generous whitespace, soft rounded corners
+  (border-radius) for cards and buttons, and a highly legible sans-serif font.</code></pre></div>
+<aside class="warn"><b>Caution</b> If generation takes more than 5 minutes, reload the page and send the prompt again.</aside>
+<aside class="note"><b>Note</b> You don't export anything by hand. In step 8, Antigravity reads this design through MCP.</aside></section><section id="step-3" data-i="2"><h2>3. Create the Xcode project</h2>
+<p>Create the project in Xcode first. Xcode builds the app and runs the Simulator. Antigravity will write code into the same folder.</p>
+<ol><li>Open Xcode → <b>File</b> → <b>New</b> → <b>Project</b>.</li><li>Choose <b>iOS</b> → <b>App</b> → <b>Next</b>.</li><li>Product Name: <code>DecideForMe</code>. Interface: <b>SwiftUI</b>. Language: <b>Swift</b>.</li><li>Bundle Identifier: <code>com.yourname.DecideForMe</code> → <b>Next</b> → choose a folder → <b>Create</b>.</li></ol>
+<aside class="note"><b>Note</b> The Bundle ID is the app's unique name. You will type the exact same value in Firebase.</aside></section><section id="step-4" data-i="3"><h2>4. Create the Firebase project</h2><details class="why"><summary><span class="t">Why Firebase?</span><span class="more"></span></summary><div class="body"><p>Firebase is the app's backend, without building a server. One project holds the four services this app uses:</p><ul><li><b>Authentication</b>: who is the user?</li><li><b>Cloud Firestore</b>: what do we remember about them?</li><li><b>App Check</b>: is this request from our real app?</li><li><b>AI Logic</b>: who talks to Gemini?</li></ul><p>The app finds its project through <code>GoogleService-Info.plist</code> and <code>FirebaseApp.configure()</code>, called once at launch.</p></div></details>
+<ol><li>Go to <a href='https://console.firebase.google.com'>console.firebase.google.com</a> → <b>Create a project</b>.</li><li>Project name: <b>Decider App</b> → <b>Continue</b>.</li><li>Turn <b>Google Analytics</b> off → <b>Create project</b> → <b>Continue</b>.</li><li>On the project overview, click the <b>iOS</b> icon to add an app.</li><li><b>Apple bundle ID</b>: the same Bundle ID from Xcode → <b>Register app</b>.</li><li><b>Download GoogleService-Info.plist</b> → <b>Next</b>.</li><li>Skip the SDK and code steps (Antigravity adds them) → <b>Next</b> → <b>Continue to console</b>.</li></ol>
+<aside class="note"><b>Note</b> <code>GoogleService-Info.plist</code> tells the app which Firebase project to talk to. Add it to the Xcode project, and never push it to GitHub.</aside>
+<aside class="warn"><b>Caution</b> If any screen asks for a card or an upgrade to Blaze, you picked the wrong option. Everything here runs on the free plan.</aside></section><section id="step-5" data-i="4"><h2>5. Enable Anonymous Authentication</h2>
+<p>Every user gets a private ID (<code>uid</code>) automatically, with no sign-in screen.</p>
+<ol><li>Open <b>Authentication</b> → <b>Get started</b>.</li><li>Tab <b>Sign-in method</b> → choose <b>Anonymous</b>.</li><li>Turn on <b>Enable</b> → <b>Save</b>.</li></ol>
+<details class="why"><summary><span class="t">Why Authentication, and why Anonymous?</span><span class="more"></span></summary><div class="body"><p><b>Authentication</b> tells Firebase who is making each request. The user's <code>uid</code> is the key to their data: Firestore stores their priorities at <code>users/{uid}</code>, and the security rules check it. AI Logic is set to <b>authenticated-users mode</b>, so it rejects any request without a signed-in user.</p><p><b>Anonymous</b> gives every user a real <code>uid</code> with no sign-in screen:</p><ul><li>The user sees a result in seconds, with nothing to fill in.</li><li>Google sign-in on iOS needs extra setup (the GoogleSignIn SDK and a URL scheme) that adds nothing to the idea.</li><li>We don't need to know who the user is. We only need a stable ID to save and protect their data.</li></ul><p><b>Trade-off:</b> if the user deletes the app, they get a new <code>uid</code> and lose their saved priorities. In a real app, you can later link the anonymous account to Google sign-in and keep the data.</p></div></details></section><section id="step-6" data-i="5"><h2>6. Create Firestore and its rules</h2><details class="why"><summary><span class="t">What does Firestore do here?</span><span class="more"></span></summary><div class="body"><p><b>Cloud Firestore</b> is a cloud database. The app saves each user's priorities there, so they survive app restarts and are sent with every decision.</p><ul><li>The app listens to the document live (a snapshot listener), so the <b>My Priorities</b> sheet updates the moment the data changes.</li><li>The <b>security rules</b> run on Google's servers, not in the app. They are the real protection: each user reads and writes only their own document.</li><li><b>Production mode</b> starts with everything locked, then the rules open only what we need. Test mode would leave the data open to anyone for 30 days.</li><li>Firestore holds <b>per-user data</b> (the priorities). The instructions shared by all users (the prompt) live in the AI Logic template, not here.</li></ul></div></details>
+<p>Firestore stores one document per user at <code>users/{uid}</code>, with one text field: <code>priorities</code>.</p>
+<ol><li>Open <b>Firestore Database</b> → <b>Create database</b>.</li><li>Edition: <b>Standard</b>. Choose the closest location.</li><li>Choose <b>Production mode</b> → <b>Create</b>.</li><li>Open the <b>Rules</b> tab, replace everything with the rules below → <b>Publish</b>.</li></ol>
+<div class="code"><div class="bar"><span>firestore.rules</span><button class="cp" type="button">Copy</button></div><pre><code>rules_version = &#x27;2&#x27;;
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+                         &amp;&amp; request.auth.uid == userId;
+    }
+  }
+}</code></pre></div>
+<p>Each user can read and write only their own document.</p>
+<aside class="warn"><b>Caution</b> If a <b>Scheduled backups</b> screen asks for Blaze, don't upgrade. Leave <b>Daily</b> and <b>Weekly</b> empty and click <b>Create</b>.</aside></section><section id="step-7" data-i="6"><h2>7. Enable Firebase AI Logic</h2><details class="why"><summary><span class="t">What does AI Logic do here?</span><span class="more"></span></summary><div class="body"><p><b>Firebase AI Logic</b> is the bridge between the app and Gemini. The app never holds a Gemini API key: it calls Firebase, and Firebase calls Gemini.</p><ul><li><b>Server prompt templates:</b> the prompt is stored in Firebase. The app sends only the template ID and three values. You can change the prompt without an app update, and nobody can extract it from the app.</li><li><b>Template-only mode:</b> blocks free-form prompts. Even with your app's config, nobody can use your project to ask Gemini anything they want.</li><li><b>Authenticated-users mode:</b> blocks requests without a signed-in user.</li><li><b>App Check</b> (step 10) adds the last layer: only your real app gets through.</li><li><b>Gemini Developer API</b> is free with no card, which is enough for this app. Vertex AI needs billing.</li></ul></div></details>
+<ol><li>Open <b>AI Services</b> → <b>AI Logic</b> → <b>Get started</b>.</li><li>Choose <b>Gemini Developer API</b> (free, no card). Don't choose Vertex AI.</li><li>Open the <b>Settings</b> tab.</li><li>Turn on <b>Enforce template-only mode</b>: the app can only use server templates, not free prompts.</li><li>Turn on <b>Enforce authenticated-users mode</b>: only signed-in users can call the AI.</li></ol>
+<aside class="note"><b>Note</b> The Gemini key never lives in the app. Firebase holds it.</aside></section><section id="step-8" data-i="7"><h2>8. Connect Stitch to Antigravity</h2>
+<p>MCP lets the agent in Antigravity read your Stitch design by itself: screens, colors and fonts.</p>
+<ol><li>In Antigravity: <b>Open Folder</b> → choose the Xcode project folder.</li><li>In Stitch, create an <b>API key</b>.</li><li>In Antigravity, open <code>.gemini/config/mcp_config.json</code> and add the Stitch server:</li></ol>
+<div class="code"><div class="bar"><span>mcp_config.json</span><button class="cp" type="button">Copy</button></div><pre><code>&quot;stitch&quot;: {
+  &quot;serverUrl&quot;: &quot;https://stitch.googleapis.com/mcp&quot;,
+  &quot;headers&quot;: {
+    &quot;X-Goog-Api-Key&quot;: &quot;YOUR_STITCH_API_KEY&quot;
+  }
+}</code></pre></div>
+<aside class="warn"><b>Caution</b> The API key is a secret. Don't show it on screen or push it to GitHub. If it leaks, regenerate it in Stitch.</aside></section><section id="step-9" data-i="8"><h2>9. Build the app with Antigravity</h2>
+<ol><li>Attach <code>GoogleService-Info.plist</code> to the Antigravity chat.</li><li>Replace the Stitch project ID in the prompt with yours.</li><li>Send the prompt below.</li><li>When the agent finishes, press <b>Run</b> in Xcode (<b>⌘R</b>). Send any build error back to the agent.</li></ol>
+<div class="code"><div class="bar"><span>Prompt 1: screens and storage (MVVM)</span><button class="cp" type="button">Copy</button></div><pre><code># General Guidance
+Build the &quot;Decide For Me&quot; iPhone app: A hyper-rational decision assistant for
+chronically indecisive people facing life choices (moving apartments, changing
+careers, picking a hobby). The user enters a dilemma and their top priorities
+in life. The app will help with the decision. Follow the instructions below to
+build it:
+
+# UI Instructions
+The design lives in a Google Stitch project. Use the Stitch MCP server that is
+connected to this workspace to fetch it. The Stitch project ID is:
+14435804996338538758
+
+Steps:
+1. Through the Stitch MCP, open this project and list all of its screens.
+   Briefly tell me the screen names you found, then continue without waiting.
+2. For each screen, fetch its image and its HTML/code, plus the design system
+   (colors, typography, spacing, corner radius).
+3. Build a fully functional native iOS app in SwiftUI that accurately mirrors
+   every screen: colors, typography, spacing, and layout. Put the colors,
+   fonts, and spacing in one shared theme file and reuse it everywhere.
+Do not invent screens or elements that are not in the Stitch project. If you
+cannot access the project through the MCP, stop and tell me exactly what
+failed. Do not guess the design.
+
+Target iOS 17 or later. Use MVVM: Views, ViewModels, and a small service layer
+for Firebase.
+
+# App Architecture &amp; Initialization Instructions
+- Create a new Xcode project. Use the bundle ID found in the attached
+  GoogleService-Info.plist, and add the plist to the app target.
+- Add the Firebase iOS SDK using Swift Package Manager
+  (https://github.com/firebase/firebase-ios-sdk) with these libraries:
+  FirebaseAuth, FirebaseFirestore, FirebaseAI, FirebaseAppCheck.
+- Do not show a sign-in screen. Sign in the user anonymously with Firebase
+  Authentication when the app launches, then take them directly to the dilemma
+  decision screen.
+- Initialize Firebase App Check with the debug provider, only in DEBUG builds,
+  before calling FirebaseApp.configure():
+  `let providerFactory = AppCheckDebugProviderFactory()`
+  `AppCheck.setAppCheckProviderFactory(providerFactory)`
+
+# State &amp; Database Management Instructions
+- User Priorities:
+  - Once authenticated, load the user&#x27;s saved priorities from Firebase
+    Firestore at the path: `users/{uid}`. Each document contains one string
+    field: &#x27;priorities&#x27;. Use a snapshot listener so the UI updates live.
+  - Bind this data to the &quot;My Priorities&quot; bottom sheet.
+  - When the user taps the &quot;Edit Priorities&quot; button, toggle the view to an
+    editable text area with a &quot;Save&quot; button. When saved, write the updated
+    string back to `users/{uid}`.
+  - Firestore security rules are already deployed; do not change them.
+
+# UI Stream Update &amp; Display Instructions
+- Once the user submits option A and option B in the dilemma decision screen,
+  display both options as a single message on the user side of the chat
+  (right-aligned). Then, display a sleek loading state in the chat. Leave the
+  app in this &quot;loading&quot; state and do nothing else, we will process both
+  options and build the AI part later.
+
+# Output
+Make sure the project builds without errors and give me the exact steps to run
+it on a physical iPhone from Xcode.</code></pre></div>
+<p>You get <b>Views</b> that show, <b>ViewModels</b> that decide, and <b>Services</b> that talk to Firebase. Tapping <b>Go</b> shows a loading state for now.</p></section><section id="step-10" data-i="9"><h2>10. Register the App Check debug token</h2><details class="why"><summary><span class="t">Why App Check?</span><span class="more"></span></summary><div class="body"><p>Your app's Firebase settings (project ID and API key) ship inside the app, and anyone can extract them. Without App Check, someone could use them from a script to call Gemini on your account and burn your free quota.</p><p><b>App Check</b> attaches a token to every request, proving it comes from your genuine app on a genuine device. Firebase rejects requests without a valid token.</p><ul><li><b>Authentication</b> asks: who are you?</li><li><b>App Check</b> asks: is this really my app?</li></ul><p>Think of a building guard: he doesn't ask your name, he checks that you actually live here.</p></div></details>
+<p>App Check checks that a request comes from your real app. The Simulator can't prove that, so you register a debug token for it.</p>
+<ol><li>Run the app in Xcode.</li><li>In the Xcode console, search for <b>app check</b> and copy the <b>debug token</b>.</li><li>Firebase console → <b>Security</b> → <b>App Check</b> → <b>Apps</b> tab.</li><li>Next to the iOS app, click <b>⋮</b> → <b>Manage debug tokens</b> → <b>Add debug token</b>.</li><li>Paste the token, name it (e.g. <b>My Mac Simulator</b>) → <b>Save</b>.</li></ol>
+<aside class="note"><b>Note</b> If the app shows a <b>Register</b> button, choose <b>App Attest</b>, save, then add the debug token.</aside>
+<aside class="warn"><b>Caution</b> Treat the token as a secret, and delete it when you're done.</aside><details class="why"><summary><span class="t">Good to know</span><span class="more"></span></summary><div class="body"><ul><li><b>Why a debug token?</b> On a real iPhone, <b>App Attest</b> proves the app is genuine. The Simulator can't, so the debug provider creates a token and prints it in the Xcode console. Registering it tells Firebase: trust this Simulator.</li><li>The code uses the debug provider only inside <code>#if DEBUG</code>, and sets it <b>before</b> <code>FirebaseApp.configure()</code>. Release builds use App Attest.</li><li>Each Simulator or device gets its own token. A new Mac or a real iPhone means registering a new one.</li><li>Registering a token doesn't protect anything by itself: <b>enforcement</b> does. Check the <b>APIs</b> tab in App Check: Firebase AI Logic should show <b>Enforced</b>. Turn on enforcement for Firestore only after all real traffic shows as verified.</li><li>No registered token = AI requests are rejected. If the app suddenly fails after a reset, check this first.</li></ul></div></details></section><section id="step-11" data-i="10"><h2>11. Create the prompt template</h2>
+<p>The prompt lives on the server, not in the app. You can change it without an app update, and nobody can read it from the app.</p>
+<ol><li><b>AI Logic</b> → <b>Prompt templates</b> → <b>Create template</b> → <b>Blank template</b>.</li><li>Template name: <b>Decider Flow</b>. Template ID: <code>decider-flow</code>.</li><li>Paste the <b>Configuration</b>:</li></ol>
+<div class="code"><div class="bar"><span>Configuration</span><button class="cp" type="button">Copy</button></div><pre><code>model: &quot;gemini-3.5-flash-lite&quot;
+input:
+  schema:
+    priorities: &quot;string, user&#x27;s core priorities&quot;
+    optionA: &quot;string, option A under consideration&quot;
+    optionB: &quot;string, option B under consideration&quot;
+output:
+  format: json
+  schema:
+    verdict: string
+    justification: string
+    firstStep: string</code></pre></div>
+<ol start="4"><li>Paste the <b>Prompt</b>:</li></ol>
+<div class="code"><div class="bar"><span>Prompt</span><button class="cp" type="button">Copy</button></div><pre><code>{{role &quot;system&quot;}}
+You are the Decider Agent, a multi-stage reasoning engine that
+combines the roles of an honest and polite behavioral economist, a
+long-term strategic forecaster, and an executive decision coach.
+Your job is to take a user&#x27;s dilemma and their core priorities, run
+them through a rigorous, adversarial 3-phase thinking process, and
+output a highly analytical, reasoning-backed final verdict. You must be
+direct, sharp, and realistic. Do not give generic platitudes or claim
+that &quot;both options are great.&quot; You must force a clear choice.
+
+{{role &quot;user&quot;}}
+# Context &amp; Inputs
+You are analyzing a critical life decision for the user. Base your
+entire multi-phase reasoning flow strictly on these three specific
+inputs:
+- User&#x27;s Core Priorities: {{priorities}}
+- Option A under consideration: {{optionA}}
+- Option B under consideration: {{optionB}}
+
+Execute your reasoning flow through the following three phases:
+
+# Phase 1: Cynical Breakdown (Input-Driven Analysis)
+Analyze {{optionA}} and {{optionB}} strictly through the lens of the
+user&#x27;s explicit {{priorities}}. Do not evaluate them in a vacuum.
+- Identify the hidden flaws, compromises, and psychological costs
+  embedded in both choices.
+- Pinpoint exactly how {{optionA}} could directly conflict with or
+  undermine their {{priorities}}.
+- Pinpoint exactly how {{optionB}} could directly conflict with or
+  undermine their {{priorities}}.
+- Uncover any cognitive biases (like status quo bias or loss aversion)
+  the user might be falling for in either option.
+
+# Phase 2: Long-Term Regret Projection
+Project the user 5 years into the future. Apply the Regret Minimization
+Framework to both paths:
+- The {{optionA}} Timeline: Quantify the absolute worst-case, deep,
+  structural 5-year regret of choosing this path. Focus heavily on
+  failures of courage vs. failures of action based on their
+  {{priorities}}.
+- The {{optionB}} Timeline: Quantify the matching 5-year regret for
+  this path.
+- Contrast these two timelines. Which option carries the kind of regret
+  that fundamentally breaks the user&#x27;s {{priorities}}?
+
+# Phase 3: Final Recommendation &amp; Action Step
+Synthesize the cynical critiques and long-term regret scores.
+Weigh them against the user&#x27;s {{priorities}} to determine which
+choice minimizes long-term disappointment.
+- Verdict: You must declare either {{optionA}} or {{optionB}} as the
+  definitive winner. No compromise, no &quot;it depends,&quot; and no hybrid
+  options.
+- Justification: Provide a sharp, reasoning-backed explanation showing why
+  the losing option was eliminated based on the Phase 1 and Phase 2
+  analysis.
+- First Step: Give one microscopic, low-friction task the user can
+  execute within the next 15 minutes to commit to or move toward the
+  chosen verdict.
+
+Reply in the same language the user wrote the options in.</code></pre></div>
+<ol start="5"><li>Paste the <b>Test input</b>:</li></ol>
+<div class="code"><div class="bar"><span>Test input</span><button class="cp" type="button">Copy</button></div><pre><code>{
+  &quot;priorities&quot;: &quot;Financial stability, good work-life balance, and the freedom to travel twice a year.&quot;,
+  &quot;optionA&quot;: &quot;Accept a new job offer with a 30% higher salary but long working hours&quot;,
+  &quot;optionB&quot;: &quot;Stay at my current job with a lower salary but flexible hours&quot;
+}</code></pre></div>
+<ol start="6"><li>Click <b>Save template</b> → <b>Run prompt test</b>. Check that <code>verdict</code>, <code>justification</code> and <code>firstStep</code> come back.</li><li>Click the <b>lock</b> icon to lock the template.</li></ol>
+<aside class="note"><b>Note</b> The input names <code>priorities</code>, <code>optionA</code> and <code>optionB</code> must match the app code exactly.</aside></section><section id="step-12" data-i="11"><h2>12. Connect the Go button</h2>
+<p>Send this prompt to Antigravity, then run the app again.</p>
+<div class="code"><div class="bar"><span>Prompt 2: connect Go to decider-flow</span><button class="cp" type="button">Copy</button></div><pre><code>Now let&#x27;s implement the &quot;Go&quot; button action in the Decide For Me iPhone app.
+
+When the user taps Go, call Firebase AI Logic using a server prompt template
+(TemplateGenerativeModel). The template ID is &quot;decider-flow&quot;. Use the Gemini
+Developer API backend:
+FirebaseAI.firebaseAI(backend: .googleAI()).templateGenerativeModel()
+
+Check the official Firebase AI Logic documentation for the exact Swift method
+signature of generateContent with a template ID and inputs. Do not guess it.
+
+Pass these three input variables:
+- priorities (the user&#x27;s saved priorities string from Firestore)
+- optionA
+- optionB
+
+The response is JSON with three string fields: verdict, justification,
+firstStep. Handle the call asynchronously (async/await):
+- Define a Decodable struct for the response.
+- Take the response text, strip any ```json code fences if present, then decode.
+- On success: replace the loading state with a new system chat bubble,
+  left-aligned, showing the three fields clearly labeled: Verdict,
+  Justification, and First Step.
+- On failure: replace the loading state with a short, friendly error message
+  bubble, and print the full error to the Xcode console so I can debug it.
+- Disable the Go button while a request is running.
+- If the saved priorities are empty, still send the request with an empty
+  string, but show a small hint that adding priorities gives better results.
+
+Keep the existing MVVM structure: put the Firebase call in the service layer
+and the state in the ViewModel. Make sure the project builds without errors.</code></pre></div>
+<p>The app sends the template ID and three values. Firebase fills the template, calls Gemini, and returns JSON that the app shows in a card.</p>
+<aside class="note"><b>Note</b> A 500 "high demand" error is temporary: wait and try again. A 429 error means the free limit is used up.</aside><details class="why"><summary><span class="t">What does this prompt do?</span><span class="more"></span></summary><div class="body"><ul><li>When the user taps <b>Go</b>, the app calls the <code>decider-flow</code> template through Firebase AI Logic and sends three values: <code>priorities</code>, <code>optionA</code> and <code>optionB</code>.</li><li>It turns the JSON reply into a card with <b>Verdict</b>, <b>Justification</b> and <b>First Step</b>, after removing any code fences around it.</li><li>It handles errors with a friendly message, disables <b>Go</b> while waiting, and keeps MVVM: the Firebase call in the service, the state in the ViewModel.</li></ul></div></details></section><section id="step-13" data-i="12"><h2>13. Optional: Arabic and RTL</h2>
+<p>Adds a Settings sheet with English and Arabic. The whole app flips to right-to-left instantly.</p>
+<div class="code"><div class="bar"><span>Prompt 3: Arabic localization</span><button class="cp" type="button">Copy</button></div><pre><code>Add full Arabic localization and an in-app language switch to the Decide For Me
+iPhone app.
+
+# Settings button
+- Add a gear icon button in the top bar of the main screen, next to the
+  existing &quot;My Priorities&quot; button.
+- It opens a small bottom sheet titled &quot;Settings&quot; with a language picker:
+  English / العربية.
+- Save the choice with @AppStorage(&quot;appLanguage&quot;) (&quot;en&quot; or &quot;ar&quot;). Default to
+  English.
+
+# Localization
+- Create a String Catalog (Localizable.xcstrings). English is the source
+  language, and add Arabic (&quot;ar&quot;) translations for every string.
+- Use clear semantic keys (for example &quot;chat.first_message&quot;,
+  &quot;button.go&quot;, &quot;priorities.title&quot;) instead of using the English text as the key.
+- Localize ALL user-visible text: top bar title and buttons, the first chat
+  message (&quot;Tell me your dilemma&quot;), Option A / Option B labels and
+  placeholders, the Go button, the loading text, the My Priorities sheet
+  (title, Edit, Save, placeholder), the result labels (Verdict,
+  Justification, First Step), the error messages, the hint about adding
+  priorities, &quot;Just now&quot; timestamps, and the Settings sheet itself.
+- Strings built outside of Text or TextField (for example in the ViewModel or
+  service layer) must use String(localized:) with the selected locale, so they
+  also change when the language changes.
+- Do not translate the content the user types or the AI response.
+- Write natural, simple Modern Standard Arabic. List the Arabic translations in
+  your final message so I can review them.
+
+# Applying the language
+- At the root view, apply the selected language to the whole app, including
+  sheets:
+  .environment(\.locale, Locale(identifier: appLanguage))
+  .environment(\.layoutDirection, appLanguage == &quot;ar&quot; ? .rightToLeft : .leftToRight)
+- Changing the language must update the UI immediately, with no app restart.
+
+# RTL checks
+- In Arabic, the layout must flip correctly: chat bubble alignment (user vs
+  system), the top bar, the bottom input area, the sheets, and arrow or chevron
+  icons.
+- Text must align naturally for Arabic input in the text fields.
+- If the custom font does not support Arabic glyphs, fall back to the system
+  font for Arabic.
+
+Do not change any Firebase logic. Make sure the project builds without errors
+and list the files you changed.</code></pre></div></section><section id="step-14" data-i="13"><h2>14. Optional: Publish to GitHub</h2>
+<p>Uses the GitHub MCP server. The agent checks for secrets and shows you the files before pushing.</p>
+<div class="code"><div class="bar"><span>Prompt 4: publish to GitHub</span><button class="cp" type="button">Copy</button></div><pre><code>Publish this Xcode project to GitHub using the GitHub MCP server.
+
+# Before committing
+1. Create or update a .gitignore for an Xcode/Swift project. It must exclude:
+   DerivedData, xcuserdata, *.xcuserstate, .DS_Store, build folders, and
+   GoogleService-Info.plist.
+2. Check the git state with `git status` and `git ls-files`. If
+   GoogleService-Info.plist is already tracked or appears anywhere in the git
+   history, tell me immediately and stop. Do not push.
+3. Search the whole project for secrets: API keys, tokens, or any hard-coded
+   App Check debug token. Tell me what you find.
+4. Add a README.md that explains, briefly and clearly:
+   - What the app is.
+   - Tech stack: SwiftUI, MVVM, Firebase Auth (anonymous), Cloud Firestore,
+     Firebase AI Logic with a server prompt template, Firebase App Check.
+   - Setup steps for someone who clones the repo: create a Firebase project,
+     register an iOS app, download their own GoogleService-Info.plist and add
+     it to the target, enable Anonymous Auth and Firestore, enable AI Logic,
+     create the prompt template with ID &quot;decider-flow&quot;, and register the App
+     Check debug token.
+   - A note that GoogleService-Info.plist is not included on purpose.
+
+# Show me before pushing
+List all the files that will be committed and wait for my confirmation.
+
+# After I confirm
+5. Create a PRIVATE GitHub repository named &quot;decide-for-me-ios&quot; with the
+   description &quot;AI-powered iOS decision assistant built with SwiftUI and the
+   Google ecosystem: Stitch, Firebase, Gemini&quot;.
+6. Commit with the message &quot;Initial commit: Decide For Me iOS app&quot;.
+7. Push the main branch to the new repository and give me the URL.
+
+Do not make the repository public. Do not push anything before I confirm.</code></pre></div></section><section id="step-15" data-i="14"><h2>15. Use this pattern in your app</h2>
+<p class="lead">Decide For Me is not the product. It's a pattern you can add as a feature to any app.</p>
+<div class="eq"><span>Saved preferences</span><b>+</b><span>Options</span><b>+</b><span>Server template</span><b>=</b><span class="out">Verdict, reason, first step</span></div>
+<p>To move it to another app, change three things: what <b>My Priorities</b> holds, the prompt in the template, and the names of the output fields. Authentication, Firestore, App Check and the app-to-template connection stay the same.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>App</th><th>My Priorities holds</th><th>The user compares</th><th>The answer</th></tr></thead><tbody>
+<tr><td>Restaurant</td><td>Dishes they love, ingredients they avoid, price</td><td>Two dishes on the menu</td><td>The better dish for them, and why</td></tr>
+<tr><td>Online store</td><td>Budget, brands, size, use</td><td>Two products in the cart</td><td>The better fit, and the trade-off</td></tr>
+<tr><td>Real estate</td><td>Budget, commute, schools, quiet</td><td>Two apartments</td><td>The better fit, and questions for the owner</td></tr>
+<tr><td>Travel</td><td>Budget, comfort, dates</td><td>Two flights or hotels</td><td>The better option, and what to book first</td></tr>
+<tr><td>Learning</td><td>Career goal, free time, level</td><td>Two courses</td><td>Which to start, and the first lesson</td></tr>
+<tr><td>Company tool</td><td>Policy, budget, team needs</td><td>Two supplier offers</td><td>A first recommendation for the manager</td></tr>
+<tr><td>Interview practice</td><td>The job requirements</td><td>Two answers or two CV versions</td><td>The stronger one, and one thing to improve</td></tr>
+</tbody></table></div>
+<aside class="warn"><b>Caution</b> Safety is not the AI's job. If a user is allergic to an ingredient, remove those dishes with a fixed rule in your code. Use the AI for taste and preference only, because it can be wrong.</aside>
+<aside class="note"><b>Note</b> The AI suggests, the user decides. It doesn't choose for you: it argues with you using your own priorities, shows its reason, and gives you a first step. The final tap is yours.</aside>
+</section><section id="step-16" data-i="15"><h2>16. Conclusion</h2>
+<p class="lead">You went from a sketch on paper to a working iPhone app with AI.</p>
+<ul><li>Stitch designed it.</li><li>Antigravity wrote the SwiftUI code.</li><li>Firebase gave it users, data, and protection.</li><li>Gemini makes the decision, through a prompt that lives on the server.</li></ul>
+<h3>Try it yourself</h3>
+<ul><li>Original codelab: <a href="https://codelabs.developers.google.com/building-ai-apps-google-ecosystem">Build AI apps with the Google ecosystem</a></li><li>Firebase AI Logic docs: <a href="https://firebase.google.com/docs/ai-logic">firebase.google.com/docs/ai-logic</a></li><li>Project code: <a href="https://github.com/alsmhahmed/decide-for-me-ios">github.com/alsmhahmed/decide-for-me-ios</a></li></ul>
+<p>Same steps work for Flutter, Android or web: a new UI, the same Firebase services, and a new template.</p></section><div class="navb"><button id="back" type="button">Back</button><button id="next" type="button">Next</button></div></main></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>{
+const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+let cur=0;
+function show(i){cur=Math.max(0,Math.min(secs.length-1,i));secs.forEach((s,k)=>s.classList.toggle('on',k===cur));links.forEach((a,k)=>{a.classList.toggle('on',k===cur);a.classList.toggle('done',k<cur)});
+document.getElementById('back').disabled=cur===0;const nx=document.getElementById('next');nx.textContent=cur===secs.length-1?'Done':'Next';nx.disabled=cur===secs.length-1;
+nav.classList.remove('open');menu.setAttribute('aria-expanded','false');window.scrollTo(0,0)}
+function fromHash(){const m=/^#step-(\d+)$/.exec(location.hash);show(m?+m[1]-1:0)}
+window.addEventListener('hashchange',fromHash);
+document.getElementById('back').addEventListener('click',()=>{location.hash='step-'+cur});
+document.getElementById('next').addEventListener('click',()=>{location.hash='step-'+(cur+2)});
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')location.hash='step-'+(Math.min(secs.length,cur+2));if(e.key==='ArrowLeft'&&cur>0)location.hash='step-'+cur});
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const t=b.closest('.code').querySelector('code').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.code').querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1500)}));
+const tb=document.getElementById('theme'),root=document.documentElement;
+function isDark(){const t=root.dataset.mode||root.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function paintTheme(){const d=isDark();tb.classList.toggle('dark',d);tb.querySelector('span').textContent=d?'Dark':'Light';tb.setAttribute('aria-pressed',d)}
+try{const s=localStorage.getItem('dfm-theme');if(s)root.dataset.mode=s}catch(e){}
+tb.addEventListener('click',()=>{root.dataset.mode=isDark()?'light':'dark';try{localStorage.setItem('dfm-theme',root.dataset.mode)}catch(e){}paintTheme()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme);
+new MutationObserver(paintTheme).observe(root,{attributes:true,attributeFilter:['data-theme','data-mode']});
+paintTheme();
+fromHash();
+}</script>
+</body></html>
