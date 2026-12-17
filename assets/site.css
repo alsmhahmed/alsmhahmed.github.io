@@ -1,0 +1,56 @@
+/* Shared styles for alsmhahmed.github.io — same tokens as the Decide For Me codelab */
+:root{color-scheme:light dark;--bg:light-dark(#f1f3f4,#0f141b);--card:light-dark(#fff,#18202b);--ink:light-dark(#1e293b,#e6eaf0);--mute:light-dark(#5f6b7a,#9aa6b4);--line:light-dark(#dde1e6,#2a3442);--acc:light-dark(#4f46e5,#9b95ff);--accbg:light-dark(#eef2ff,#232a4a);--dark:#1e293b;--deep:#151d2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}img{display:block;max-width:100%}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:10;background:var(--dark);color:#fff;border-bottom:1px solid #ffffff14}
+header.top .in{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;margin-inline-end:auto}
+.brand i{width:34px;height:34px;border-radius:10px;background:#4f46e5;display:grid;place-items:center;font-style:normal;font-size:14px}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:10px 12px;border-radius:10px;color:#cfd5ff;text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover,.links a[aria-current]{background:#ffffff14;color:#fff}
+#theme{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;flex:none}
+#theme:hover{background:#ffffff26}#theme:focus-visible,#menu:focus-visible{outline:3px solid #aab4ff;outline-offset:2px}
+#theme .moon{display:none}#theme.dark .sun{display:none}#theme.dark .moon{display:block}
+#menu{display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:10px;height:44px;padding:0 14px;font:600 14px Inter,sans-serif;cursor:pointer}
+@media(max-width:900px){#menu{display:block}.links{display:none;position:absolute;inset:68px 0 auto;flex-direction:column;background:var(--dark);padding:8px max(16px,3vw) 16px;border-bottom:1px solid #ffffff14}.links.open{display:flex}.links a{padding:12px}}
+
+/* Sections */
+section.band{padding:clamp(56px,8vw,96px) 0}
+section.band.alt{background:var(--card)}
+.kicker{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 8px}
+h2{margin:0 0 28px;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.01em}
+h3{margin:0 0 6px;font-size:19px;line-height:1.3}
+.mute{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0;padding:0}
+.chips li{background:var(--accbg);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent}
+.btn.pri{background:#4f46e5;color:#fff}.btn.pri:hover{background:#4338ca}
+.btn.ghost{border-color:light-dark(#c7cdf9,#ffffff55);color:var(--ink)}.btn.ghost:hover{background:light-dark(#fff,#ffffff14)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* Lab cards (home + labs page) */
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.lab{display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.lab:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0f172a22}
+.lab .shot{background:linear-gradient(135deg,#4f46e5,#7c74ff);height:200px;display:flex;justify-content:center;align-items:flex-end;padding-top:22px;overflow:hidden}
+.lab .shot img{width:150px;border-radius:22px 22px 0 0;border:5px solid var(--dark);border-bottom:0;object-fit:cover;object-position:top;height:100%}
+.lab .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px}
+.lab .meta{font-size:13.5px;color:var(--mute);font-weight:500}
+.lab p{margin:0;color:var(--mute);font-size:15px}
+.lab .go{margin-top:auto;padding-top:10px;color:var(--acc);font-weight:600;font-size:15px}
+
+/* Footer */
+footer{background:var(--dark);color:#cfd5ff;padding:40px 0}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+footer a{color:#fff;text-decoration:none;font-weight:600}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
