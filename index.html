@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alsmh Ahmed — Mobile Engineer (iOS &amp; Flutter)</title>
+<meta name="claude:search" content="A personal portfolio website for a mobile engineer, working as an online CV. A dark header with a Light/Dark toggle, a hero with a portrait, then About, What I do, Experience, Education, Community, Talks and events with photos, and Labs cards. Similar to a developer portfolio or resume site.">
+<meta name="description" content="Alsmh Ahmed — Mobile Engineer building native iOS apps in Swift and SwiftUI and cross-platform apps in Flutter. GDG Helwan Lead and Swift Cairo organizer, based in Cairo.">
+<meta property="og:title" content="Alsmh Ahmed — Mobile Engineer (iOS & Flutter)">
+<meta property="og:description" content="Native iOS in Swift and SwiftUI, cross-platform in Flutter. GDG Helwan Lead · Swift Cairo organizer · Cairo, Egypt.">
+<meta property="og:image" content="https://alsmhahmed.github.io/assets/avatar.jpg">
+<meta property="og:url" content="https://alsmhahmed.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme-boot.js"></script>
+</head><body>
+
+<header class="top"><div class="in">
+  <a class="brand" href="#top"><i>AA</i>Alsmh Ahmed</a>
+  <ul class="links">
+    <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#community">Community</a></li><li><a href="#talks">Talks</a></li><li><a href="#articles">Articles</a></li><li><a href="labs/index.html">Labs</a></li>
+  </ul>
+  <button id="theme" type="button" aria-label="Switch light or dark mode"><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span></span></button>
+  <button id="menu" type="button" aria-expanded="false">Menu</button>
+</div></header>
+
+<style>
+.hero{background:light-dark(#e8ebff,#151d2b);color:var(--ink);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:end;min-height:min(640px,calc(100svh - 68px))}
+.hero .txt{padding:clamp(40px,7vw,88px) 0}
+.role{display:inline-block;background:light-dark(#fff,#ffffff14);border:1px solid light-dark(#c7cdf9,#ffffff26);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:light-dark(#4338ca,#cfd5ff)}
+.hero h1{margin:18px 0 14px;font-size:clamp(40px,6.4vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.hero .lead{font-size:clamp(18px,1.8vw,21px);color:light-dark(#334155,#dfe3ff);max-width:34em;margin:0 0 10px}
+.hero .now{color:light-dark(#4f46e5,#aab4ff);font-size:15px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px;padding-top:24px;border-top:1px solid light-dark(#c7cdf9,#ffffff1f)}
+.facts b{display:block;font-size:28px;line-height:1.1;color:var(--ink)}.facts span{color:light-dark(#4f46e5,#aab4ff);font-size:14px}
+.hero .in{align-items:center}
+.portrait{display:flex;justify-content:center;padding:40px 0}
+.portrait img{width:100%;height:auto;max-width:440px;aspect-ratio:4/5;object-fit:cover;object-position:50% 10%;border-radius:28px;box-shadow:0 30px 60px light-dark(#3b36a840,#0008),0 0 0 1px light-dark(#c7cdf9,#ffffff1f)}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.portrait{order:-1;justify-content:flex-start;padding:32px 0 0}.portrait img{max-width:200px;border-radius:24px}.hero .txt{padding-top:20px}}
+</style>
+<section class="hero" id="top"><div class="in">
+  <div class="txt">
+    <span class="role">Mobile Engineer · iOS &amp; Flutter</span>
+    <h1>Alsmh Ahmed</h1>
+    <p class="lead">I build mobile applications — primarily native iOS in Swift and SwiftUI, and cross-platform work in Flutter.</p>
+    <p class="now">iOS Engineer at Generation C · GDG Helwan Lead · Swift Cairo organizer · Cairo, Egypt</p>
+    <div class="cta">
+      <a class="btn pri" href="https://www.linkedin.com/in/alsmhahmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/alsmhahmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      <a class="btn ghost" href="labs/index.html">Labs →</a>
+    </div>
+    <div class="facts">
+      <div><b>Since 2018</b><span>Google Developer Groups</span></div>
+      <div><b>2,000+</b><span>CS students taught</span></div>
+      <div><b>iOS + Flutter</b><span>Native and cross-platform</span></div>
+    </div>
+  </div>
+  <div class="portrait"><img src="assets/profile.jpg" alt="Portrait of Alsmh Ahmed" width="900" height="1152"></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
+.about .copy p{margin:0 0 16px;font-size:17px;max-width:68ch}
+.about .copy p:first-child{font-size:20px;line-height:1.5;color:var(--ink);font-weight:500}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="about"><div class="in about">
+  <div><p class="kicker">About</p><h2>Clear layers, small pieces, state you can reason about.</h2></div>
+  <div class="copy">
+    <p>Right now I'm an iOS Engineer at Generation C, working on Shift, a Saudi mobility platform offering car-sharing, chauffeur and lease services across Riyadh and Jeddah.</p>
+    <p>I build complete feature modules end-to-end inside a modular SPM codebase of around 18 local packages, built on Clean Architecture and MVVM — cancel-ride, rating, booking history, the notification center and push-notification routing. I also built the app's Arabic/English RTL localization from scratch, contributed to the payment module, and set up a Fastlane lane that took manual builds out of our QA cycle.</p>
+    <p>What I care about in code: clear boundaries between layers, small composable pieces instead of massive views, and state you can actually reason about. I came up through native iOS, and I bring the same discipline to Flutter — Riverpod, immutable state, a dependency graph you can test.</p>
+    <p>Outside of work I lead GDG Helwan and help organize Swift Cairo, putting together technical events and workshops for developers in Egypt. I've been part of the Google Developer Group community since 2018, and I spent three years as a university teaching assistant before moving into industry — which is probably why I still enjoy explaining things as much as building them.</p>
+    <p>I'm also pursuing a Master's in Computer Science at Cairo University.</p>
+  </div>
+</div></section>
+
+<style>
+.do{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.do article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.do .ic{width:46px;height:46px;border-radius:12px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;margin-bottom:16px}
+.do .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.do p{margin:0;color:var(--mute);font-size:15.5px}
+.do .chips li{background:transparent;border:1px solid var(--line);color:var(--mute);font-size:13px;padding:3px 10px}
+@media(max-width:1000px){.do{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.do{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="in">
+  <p class="kicker">What I do</p><h2>From the first screen to the shipped feature.</h2>
+  <div class="do">
+    <article><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+      <h3>Native iOS</h3><p>Complete feature modules in Swift and SwiftUI, from the screen down to the data layer, ready for Arabic and English.</p>
+      <ul class="chips"><li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>Combine</li><li>Swift Concurrency</li></ul></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3 5 12l3 3 9-9zM8 15l3 3 6-6"/></svg></div>
+      <h3>Flutter</h3><p>Cross-platform apps with the same discipline as native: immutable state and a dependency graph you can test.</p>
+      <ul class="chips"><li>Flutter</li><li>Dart</li><li>Riverpod</li></ul></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+      <h3>Architecture</h3><p>Clear boundaries between layers and small composable pieces, so a large app stays easy to change.</p>
+      <ul class="chips"><li>Clean Architecture</li><li>MVVM</li><li>Modular SPM</li></ul></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/></svg></div>
+      <h3>Workshops &amp; labs</h3><p>Hands-on workshops and step-by-step codelabs that take developers from an idea to a running app.</p>
+      <ul class="chips"><li>Firebase</li><li>Gemini</li><li>Google AI tools</li></ul></article>
+  </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.tl>li:last-child{border-bottom:1px solid var(--line)}
+.tl time{color:var(--mute);font-size:15px;font-weight:500;padding-top:2px}
+.tl .org{color:var(--acc);font-weight:600;font-size:15px}
+.tl p{margin:6px 0 0;color:var(--mute);max-width:72ch}
+.tl ul{margin:10px 0 0;padding-inline-start:20px;max-width:72ch}.tl ul li{margin:5px 0}
+.tl .sub{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--accbg);font-size:15px}
+.tl.small>li{padding:16px 0}
+.fold:not(.open) .x{display:none}
+.tl .more{margin-top:12px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer}
+.tl .more:hover{background:var(--accbg)}.tl.small h3{font-size:17px}
+@media(max-width:700px){.tl>li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band alt" id="experience"><div class="in">
+  <p class="kicker">Experience</p><h2>Where I've worked.</h2>
+  <ol class="tl">
+    <li><time>Oct 2023 – Present</time><div class="fold" id="job-genc">
+      <h3>iOS Engineer</h3><span class="org">Generation C, a Shift company · Cairo · Hybrid</span>
+      <p>At Generation C (a subsidiary of Shift - Saudi Arabia), I serve as an iOS Engineer for the Shift app, a comprehensive mobility platform providing Car-Sharing, Chauffeur, and Easy Lease services.</p>
+      <p>My responsibilities include:</p>
+      <ul>
+        <li><b>Modular Architecture:</b> Leading the implementation of modular feature modules (Authentication, Booking, Payments, and Easy Lease) to ensure a clean separation of concerns and support scalable application growth.</li>
+        <li><b>Advanced SwiftUI:</b> Building high-performance, reusable UI components using SwiftUI, including custom bottom sheets, interactive overlays, and dynamic navigation bars.</li>
+        <li><b>Push Notifications:</b> Integrating and optimizing push notification systems to deliver real-time updates and enhance user engagement across all mobility services.</li>
+        <li class="x"><b>DevOps &amp; CI/CD:</b> Streamlining deployment workflows through Fastlane for automated builds, Firebase distribution, and internal testing cycles.</li>
+        <li class="x"><b>Localization:</b> Managing advanced multilingual support using .xcstrings to ensure a seamless and localized user experience for a global audience.</li>
+        <li class="x"><b>Global Collaboration &amp; Revamp:</b> Participated in a major application revamp, collaborating closely with an international iOS team from Poland to exchange technical expertise and integrate global best practices into our development lifecycle.</li>
+        <li class="x"><b>Payment Integration Support:</b> Gained practical experience and contributed to the integration of secure payment gateways, including Payfort and Hyperpay, ensuring reliable transaction flows within the app’s modular system.</li>
+        <li class="x"><b>Agile Collaboration:</b> Working within an Agile environment using Jira and Bitbucket to collaborate effectively with backend and cross-functional teams.</li>
+      </ul>
+      <button class="more" type="button" aria-expanded="false" aria-controls="job-genc">Show more</button>
+    </div></li>
+    <li><time>Mar 2025 – May 2025</time><div>
+      <h3>iOS Developer, Mentorship Program</h3><span class="org">Deloitte Innovation Hub · Remote</span>
+      <p>Selected for the DIH mentorship program: MVVM, Clean Architecture, SOLID and SwiftUI practices for large iOS apps, trained by senior consultants.</p>
+    </div></li>
+    <li><time>May 2022 – Nov 2023</time><div>
+      <h3>Software Engineer — iOS Engineer</h3><span class="org">Tarteel Organization · Remote</span>
+      <p>Led the technical planning and architecture of the organization's iOS app for Qur'anic education, and built and launched its web platform, elnaem.com.</p>
+    </div></li>
+    <li><time>Apr 2021 – Oct 2023</time><div>
+      <h3>Teaching Assistant</h3><span class="org">Thebes Academy · Cairo</span>
+      <p>Taught Computer Science courses — programming, software engineering and core CS — to more than 2,000 students.</p>
+    </div></li>
+    <li><time>Aug 2018 – Jan 2023</time><div>
+      <h3>Software Engineer</h3><span class="org">Elzman Newspaper · Remote</span>
+    </div></li>
+    <li><time>Apr 2020 – May 2020</time><div>
+      <h3>User Experience Designer, Internship</h3><span class="org">KKUx, King Khalid University · Remote</span>
+    </div></li>
+  </ol>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:16px 0;border-top:1px solid var(--line)}
+.list b{display:block;font-size:17px}.list span{color:var(--mute);font-size:15px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="education"><div class="in two">
+  <div><p class="kicker">Education</p><h2>Study.</h2>
+    <ul class="list">
+      <li><b>Pre-Master's, Computer Science</b><span>Cairo University · 2023 – Present</span></li>
+      <li><b>Diploma, Computer Science</b><span>Cairo University · 2020 – 2022</span></li>
+      <li><b>Bachelor's, Management Information Systems</b><span>Thebes Academy · 2016 – 2020 · Grade: Excellent</span></li>
+    </ul></div>
+  <div><p class="kicker">Certifications</p><h2>Credentials.</h2>
+    <ul class="list">
+      <li><b>Gemini Certified Educator</b><span>Google · 2025</span></li>
+      <li><b>iOS Architecture Design Patterns</b><span>Information Technology Institute (ITI) · 2025</span></li>
+      <li><b>Exploring SwiftUI: Creating Declarative User Interfaces</b><span>Information Technology Institute (ITI) · 2025</span></li>
+      <li><b>Google UX Design Professional Certificate</b><span>Google · 2022</span></li>
+      <li><b>User Experience Nanodegree</b><span>Udacity · 2021</span></li>
+    </ul></div>
+</div></section>
+
+<style>
+.comm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.comm article{background:var(--deep);color:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.comm article.lead{background:#4f46e5}
+.comm .yr{color:#aab4ff;font-size:14px;font-weight:600}.comm article.lead .yr{color:#e0e3ff}
+.comm p{margin:4px 0 0;color:#cfd5ff;font-size:15px}.comm article.lead p{color:#eef0ff}
+.vol{margin-top:40px}
+.vol h3{font-size:17px;color:var(--mute);font-weight:600;margin-bottom:6px}
+</style>
+<section class="band alt" id="community"><div class="in">
+  <p class="kicker">Community</p><h2>Building the developer community in Egypt.</h2>
+  <div class="comm">
+    <article class="lead"><span class="yr">2020 – Present</span><h3>Chapter Lead, GDG Helwan</h3><p>Leading the chapter and organizing its DevFests, workshops and community events.</p></article>
+    <article><span class="yr">2025 – Present</span><h3>Organizer, Swift Cairo</h3><p>An iOS developer community in Cairo, running meetups and activities for iOS developers.</p></article>
+    <article><span class="yr">2018 – Present</span><h3>Organizer, Google for Developers</h3><p>Part of the Google Developer Groups organizer community.</p></article>
+    <article><span class="yr">2024 – Present</span><h3>Co-Founder, Machine Learning TensorFlow Cairo</h3><p>A community for machine learning developers in Cairo.</p></article>
+    <article><span class="yr">2019 – 2022</span><h3>Co-Founder, Google DSC Thebes Academy</h3><p>Founded the university's Google Developer Student Club.</p></article>
+  </div>
+  <div class="vol">
+    <h3>Volunteering</h3>
+    <ul class="list">
+      <li><b>IT Member &amp; Back-end Developer, GDG 6 October</b><span>2018 – 2020</span></li>
+      <li><b>Web Developer, MSP Tech Club — Al-Azhar University</b><span>2017 – 2020</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.ev article{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ev .ph{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#1e293b,#3b36a8 70%,#5b54f0);display:grid;place-items:center;padding:20px;text-align:center}
+.ev .ph span{color:#fff;font-weight:800;font-size:clamp(20px,2.2vw,26px);line-height:1.1;opacity:.92}
+.ev .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ev .b{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ev .tag{align-self:flex-start;background:var(--accbg);color:var(--acc);font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.ev h3{font-size:18px}
+.ev .t{margin:2px 0 0;font-size:15.5px;color:var(--ink)}
+.ev .w{color:var(--mute);font-size:14.5px;margin-top:4px}
+.ev .posts{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.ev .post{font-weight:600;font-size:15px;text-decoration:none}
+.ev .post:hover{text-decoration:underline}
+</style>
+<section class="band" id="talks"><div class="in">
+  <p class="kicker">Talks &amp; events</p><h2>Workshops, talks and the events I organize.</h2>
+  <div class="ev">
+    <article><div class="ph"><span>DevFest Cairo 2026</span><img data-optional src="assets/events/devfest-cairo-2026.jpg" alt="DevFest Cairo 2026" loading="lazy"></div>
+      <div class="b"><span class="tag">Workshop · Host</span><h3>DevFest Cairo 2026</h3><p class="t">Build AI Apps with the Google Ecosystem</p><span class="w">Dec 19, 2026 · The GrEEK Campus, Cairo</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7538276001189978112/">My post →</a><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7534676914024685569/">GDG Cairo announcement →</a></div></div></article>
+    <article><div class="ph"><span>DevFest Damanhour 2026</span><img data-optional src="assets/events/devfest-damanhour-2026.jpg" alt="DevFest Damanhour 2026" loading="lazy"></div>
+      <div class="b"><span class="tag">Workshop</span><h3>DevFest Damanhour 2026</h3><p class="t">From Sketch to AI-Powered iOS App with the Google Ecosystem</p><span class="w">Nov 21, 2026 · ITI Damanhour</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7535799972131201024/">GDG Damanhour recap →</a></div></div></article>
+    <article><div class="ph"><span>DevFest Helwan ’26</span><img data-optional src="assets/events/devfest-helwan-2026.jpg" alt="DevFest Helwan ’26" loading="lazy"></div>
+      <div class="b"><span class="tag">Organizer</span><h3>DevFest Helwan ’26</h3><p class="t">GDG Helwan's DevFest for students and developers</p><span class="w">2026 · Modern Academy</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7528968115410571264/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>GDG &amp; GDE Community Gathering</span><img data-optional src="assets/events/gdg-gde-gathering.jpg" alt="GDG &amp; GDE Community Gathering" loading="lazy"></div>
+      <div class="b"><span class="tag">Host</span><h3>GDG &amp; GDE Community Gathering</h3><p class="t">Hosting GDG organizers and GDEs from across North Africa</p><span class="w">2026 · Egypt</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7513685437777891328/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>Kotlin Turns 15</span><img data-optional src="assets/events/kotlin-turns-15.jpg" alt="Kotlin Turns 15" loading="lazy"></div>
+      <div class="b"><span class="tag">Organizer</span><h3>Kotlin Turns 15</h3><p class="t">GDG Helwan's celebration of Kotlin, with JetBrains</p><span class="w">2026 · Modern Academy</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7509941603659059200/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>Google I/O Extended Cairo 2026</span><img data-optional src="assets/events/io-extended-cairo-2026.jpg" alt="Google I/O Extended Cairo 2026" loading="lazy"></div>
+      <div class="b"><span class="tag">Talk · Organizing partner</span><h3>Google I/O Extended Cairo 2026</h3><p class="t">Agent-first development with the Google Antigravity ecosystem</p><span class="w">2026 · Cairo · 670+ attendees</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7474451518763544576/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>Build With AI – Cairo Edition</span><img data-optional src="assets/events/build-with-ai-cairo.jpg" alt="Build With AI – Cairo Edition" loading="lazy"></div>
+      <div class="b"><span class="tag">Workshop</span><h3>Build With AI – Cairo Edition</h3><p class="t">Supercharge your iOS Workflow with Gemini CLI</p><span class="w">2026 · The Greek Campus, Cairo</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7464084405490229248/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>Build with AI: Masr Edition</span><img data-optional src="assets/events/build-with-ai-masr.jpg" alt="Build with AI: Masr Edition" loading="lazy"></div>
+      <div class="b"><span class="tag">Online workshop</span><h3>Build with AI: Masr Edition</h3><p class="t">Redeeming Google Cloud credits and exploring AI learning paths on Google Skills, with GDG Helwan</p><span class="w">Mar 14, 2026 · Online</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7443312703760166912/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>DevFest Cairo 2025</span><img data-optional src="assets/events/devfest-cairo-2025.jpg" alt="DevFest Cairo 2025" loading="lazy"></div>
+      <div class="b"><span class="tag">Workshop · Organizer · Podcast</span><h3>DevFest Cairo 2025</h3><p class="t">Building Smart iOS Apps with Firebase &amp; Gemini</p><span class="w">2025 · Cairo · 2,000+ attendees</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7406329022667767808/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>DevFest Helwan ’25</span><img data-optional src="assets/events/devfest-helwan-2025.jpg" alt="DevFest Helwan ’25" loading="lazy"></div>
+      <div class="b"><span class="tag">Organizer</span><h3>DevFest Helwan ’25</h3><p class="t">Talks and workshops on Android, Web, AI and careers</p><span class="w">2025 · Helwan</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7397563685063364608/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>GDG MENA-T Summit 2025</span><img data-optional src="assets/events/gdg-mena-t-summit-2025.jpg" alt="GDG MENA-T Summit 2025" loading="lazy"></div>
+      <div class="b"><span class="tag">GDG Helwan representative</span><h3>GDG MENA-T Summit 2025</h3><p class="t">Organizers from the Middle East, North Africa, Türkiye and Central Asia</p><span class="w">2025 · Dubai, UAE</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7380400427374305280/">View post on LinkedIn →</a></div></div></article>
+    <article><div class="ph"><span>Swift Cairo</span><img data-optional src="assets/events/swift-cairo-2025.jpg" alt="Swift Cairo session" loading="lazy"></div>
+      <div class="b"><span class="tag">Session</span><h3>Swift Cairo</h3><p class="t">My first session with the Swift Cairo iOS community</p><span class="w">Jul 2025</span><div class="posts"><a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7356759188850507776/">View post on LinkedIn →</a></div></div></article>
+  </div>
+</div></section>
+
+<style>
+.arts{list-style:none;margin:0;padding:0}
+.arts a{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.arts li:last-child a{border-bottom:1px solid var(--line)}
+.arts time{color:var(--mute);font-size:15px;font-weight:500}
+.arts h3{font-size:20px}.arts p{margin:4px 0 0;color:var(--mute)}
+.arts .rd{color:var(--acc);font-weight:600;font-size:15px;white-space:nowrap}
+.arts a:hover h3{color:var(--acc)}
+@media(max-width:700px){.arts a{grid-template-columns:minmax(0,1fr);gap:4px}.arts .rd{margin-top:6px}}
+</style>
+<section class="band alt" id="articles"><div class="in">
+  <p class="kicker">Articles</p><h2>Writing on iOS and SwiftUI.</h2>
+  <ul class="arts">
+    <li><a href="https://medium.com/@alsmhahmed/automate-ios-simulator-builds-for-appium-testing-with-fastlane-8d78b16561f8"><time>Feb 10, 2026</time><div><h3>Automate iOS Simulator Builds for Appium Testing with Fastlane</h3><p>A Fastlane pipeline that builds an Appium-ready Simulator app and shares the build with QA.</p></div><span class="rd">Read on Medium →</span></a></li>
+    <li><a href="https://medium.com/@alsmhahmed/create-a-reusable-text-field-component-in-swiftui-1cec8e66089a"><time>Jan 14, 2025</time><div><h3>Create a Reusable Text Field Component in SwiftUI</h3><p>A customizable SwiftUI text field with placeholder text, leading and trailing icons, and error states.</p></div><span class="rd">Read on Medium →</span></a></li>
+    <li><a href="https://medium.com/@alsmhahmed/how-to-create-reusable-swiftui-components-with-viewbuilder-3c166abfad17"><time>Dec 26, 2024</time><div><h3>How to Create Reusable SwiftUI Components with ViewBuilder</h3><p>Using ViewBuilder to make reusable SwiftUI components flexible.</p></div><span class="rd">Read on Medium →</span></a></li>
+    <li><a href="https://medium.com/@alsmhahmed/viewbuilder-in-swiftui-5bd9b8805833"><time>Dec 26, 2024</time><div><h3>ViewBuilder in SwiftUI</h3><p>What a ViewBuilder is, and how it builds views from closures.</p></div><span class="rd">Read on Medium →</span></a></li>
+  </ul>
+  <p style="margin-top:24px"><a class="btn pri" href="https://medium.com/@alsmhahmed">All articles on Medium →</a></p>
+</div></section>
+
+<section class="band" id="labs"><div class="in">
+  <p class="kicker">Labs</p><h2>Step-by-step codelabs from my workshops.</h2>
+  <div class="labs" data-labs="labs/" data-max="3"></div>
+  <p style="margin-top:24px"><a class="btn pri" href="labs/index.html">All labs →</a></p>
+</div></section>
+
+<footer><div class="in">
+  <span>© 2026 Alsmh Ahmed · Cairo, Egypt</span>
+  <nav><a href="https://www.linkedin.com/in/alsmhahmed">LinkedIn</a><a href="https://github.com/alsmhahmed">GitHub</a><a href="labs/index.html">Labs</a></nav>
+</div></footer>
+
+<script src="labs/labs.js"></script>
+<script src="assets/site.js"></script>
+</body></html>
