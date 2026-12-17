@@ -26,3 +26,11 @@ assets/events/          Event photos
 
 Upload a JPG to `assets/events/` with the file name the home page expects
 (for example `devfest-cairo-2026.jpg`). Until a photo exists, the card shows its designed placeholder.
+
+## Copyright
+
+© 2026 Alsmh Ahmed. All rights reserved.
+
+The content, text, photos and codelabs in this repository belong to Alsmh Ahmed.
+You are welcome to read them and to follow the codelabs, but please do not copy,
+republish or reuse the content or photos without permission.
